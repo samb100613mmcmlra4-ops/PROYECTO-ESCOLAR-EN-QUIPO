@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Este archivo HTML crea la estructura de la página web -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Escolar </title>
+  <!-- Conecta el archivo CSS que le da el diseño bonito a la página -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--Muestra el título principal y el botón para cambiar de tema -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <div>
+        <h1>Hub Estudiantil</h1>
+        <p class="subtitulo">Apoyo académico para organización de tareas y cálculo de calificaciones</p>
+      </div>
+      <!-- Botón que cambia la página a modo oscuro o claro -->
+      <button id="btnTema" class="btn btn-secundario" type="button" aria-label="Cambiar tema"> 
+      </button>
+    </div>
+  </header>
+
+  <!-- Permite moverse rápido entre las secciones de la página -->
+  <nav class="navegacion" aria-label="Secciones principales">
+    <div class="contenedor nav-enlaces">
+      <a href="#problema">Problemática </a>
+      <a href="#tareas">Gestor de Tareas</a>
+      <a href="#promedio">Calculador de Promedio</a>
+    </div>
+  </nav>
+
+  <main class="contenedor principal">
+    <!--Explica el problema que resuelve la aplicación  -->
+    <section id="problema" class="tarjeta">
+      <h2><i>NECESIDAD ESCOLAR ATENDIDA</i></h2>
+      <p>
+        Muchos estudiantes tienen dificultades para dar seguimiento a sus entregas semanales y estimar
+        sus calificaciones finales antes del cierre de parcial. Esta aplicación reúne en un solo lugar
+        un gestor rápido de pendientes y una calculadora de promedio con retroalimentación inmediata.
+      </p>
+    </section>
+
+    <!-- Formulario para agregar y ver las tareas escolares del estudiante -->
+    <section id="tareas" class="tarjeta">
+      <h2> <i>Tareas Escolares</i></h2>
+      <form id="formTarea" class="formulario-fila">
+        <!-- Aquí el usuario escribe su tarea -->
+        <input type="text" id="inputTarea" placeholder="Ej.entregar proyecto de matematicas.." required />
+        <!-- Aquí el usuario elige la materia de la tarea -->
+        <select id="selectMateria" aria-label="Materia">
+          <option value="Programación">Programación</option>
+          <option value="Matemáticas">Matemáticas</option>
+          <option value="Ciencias Naturales">Ciencias Naturales</option>
+          <option value="Pensamiento Filosofico">Pensamiento Filosofico</option>
+          <option value="Lengua y Comunicación">Lengua y Comunicación</option>
+        </select>
+        <!-- Botón que agrega la tarea a la lista -->
+        <button type="submit" class="btn btn-primario"><i>AGREGAR MATERIA</i></button>
+      </form>
+      <!-- Mensaje de confirmación cuando se agrega una tarea -->
+      <p id="mensajeTareas" class="mensaje-estado" role="status" aria-live="polite"></p>
+      <!-- Aquí aparecen todas las tareas agregadas -->
+      <ul id="listaTareas" class="lista-tareas"></ul>
+    </section>
+
+    <!-- SECCIÓN 3: Formulario para agregar calificaciones y calcular el promedio -->
+    <section id="promedio" class="tarjeta">
+      <h2><i> Calculadora de Promedio</i></h2>
+      <form id="formCalificacion" class="formulario-fila">
+        <!-- Aquí se escribe el nombre de la materia -->
+        <input type="text" id="inputAsignatura" placeholder="Nombre de la materia o evaluación" required />
+        <!-- Aquí se escribe la calificación del 0 al 10 -->
+        <input type="number" id="inputCalificacion" placeholder="Calificación (0 - 10)" min="0" max="10" step="0.1" required />
+        <!-- Botón que agrega la nota a la lista -->
+        <button type="submit" class="btn btn-primario"><i>Añadir nota</i></button>
+        <!-- Botón que borra todas las notas -->
+        <button type="button" id="btnLimpiarNotas" class="btn btn-peligro"><i>Limpiar</i></button>
+      </form>
+      <p id="mensajePromedio" class="mensaje-estado" role="status" aria-live="polite"></p>
+      <!-- Aquí se muestra el promedio general y si está Aprobado o Reprobado -->
+      <div class="resumen-promedio">
+        <span><i>Promedio general:</i></span>
+        <strong id="valorPromedio">0.00</strong>
+        <span id="estadoAcademico" class="insignia">Sin resultado</span>
+      </div>
+      <!-- Aquí aparecen todas las notas agregadas -->
+      <ul id="listaNotas" class="lista-notas"></ul>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA: Muestra el nombre del proyecto -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <p>Proyecto Integrador — Desarrollo Web con HTML, CSS y JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Conecta el archivo JavaScript que hace funcionar la página -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+/* styles.css - Este archivo le da el diseño, colores y forma a toda la página */
+
+/* Quita los márgenes por defecto y pone la misma letra en todo */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Fondo y color de letra de toda la página */
+body {
+  background: #eef7ee;
+  color: #1a2e1a;
+  line-height: 1.5;
+}
+
+/* Cambia los colores cuando está en modo oscuro */
+body.tema-oscuro {
+  background: #0f1f0f;
+  color: #080808;
+}
+
+body.tema-oscuro .tarjeta {
+  background: #1c331c;
+  color: #e8f5e8;
+}
+
+/* Centra el contenido y le pone un ancho máximo */
+.contenedor {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Estilo del encabezado VERDE con el título */
+.encabezado {
+  background: #2e9e4f;
+  color: white;
+  padding: 25px 0;
+}
+
+.encabezado-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.subtitulo {
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* Estilo del menú de navegación */
+.navegacion {
+  background: white;
+  padding: 12px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+}
+
+.nav-enlaces {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-enlaces a {
+  text-decoration: none;
+  color: #2e9e4f;
+  font-weight: bold;
+}
+
+/* Acomoda las secciones en columna con separación */
+.principal {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Estilo de las tarjetas blancas de cada sección */
+.tarjeta {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(46,158,79,0.12);
+}
+
+.tarjeta h2 {
+  margin-bottom: 12px;
+  color: #2e9e4f;
+}
+
+/* Acomoda los formularios en fila */
+.formulario-fila {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #a8d5a8;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Estilo general de todos los botones */
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-primario {
+  background: #2e9e4f;
+  color: white;
+}
+
+.btn-secundario {
+  background: white;
+  color: #2e9e4f;
+}
+
+.btn-peligro {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-pequeno {
+  padding: 5px 10px;
+  font-size: 13px;
+  margin-left: 5px;
+}
+
+/* Estilo de las listas de tareas y notas */
+.lista-tareas,
+.lista-notas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-tareas li,
+.lista-notas li {
+  background: #f0f9f0;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.tema-oscuro .lista-tareas li,
+body.tema-oscuro .lista-notas li {
+  background: #2a4a2a;
+}
+
+/* Tacha la tarea cuando ya está hecha */
+.tarea-completada {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.mensaje-estado {
+  color: #2e9e4f;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.resumen-promedio {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+/* Estilo de la etiqueta de Aprobado / Reprobado */
+.insignia {
+  background: #ddd;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.insignia.aprobado {
+  background: #d4edda;
+  color: #155724;
+}
+
+.insignia.reprobado {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.pie-pagina {
+  text-align: center;
+  padding: 20px;
+  color: #2e9e4f;
+}
